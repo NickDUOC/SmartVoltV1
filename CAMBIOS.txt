@@ -1,0 +1,16 @@
+
+------------------------------------------------------------------------------
+27. PREPARACIÓN DEL REPOSITORIO PARA LA ENTREGA (07-12-2026)
+------------------------------------------------------------------------------
+
+    - Se excluyeron llaves de firma, configuración privada y artefactos
+      de compilación del seguimiento de Git.
+    - Se registró en el README la ubicación local del APK firmado y el
+      enlace a GitHub Releases para adjuntarlo en la entrega.
+
+------------------------------------------------------------------------------
+28. INSPECCIONES XML DE ANDROID STUDIO (07-12-2026)
+------------------------------------------------------------------------------
+
+    - Se indicó includeSubdomains="false" en los dominios locales de Debug.
+    - Se declaró el esquema Maven en backend/pom.xml para el editor XML.

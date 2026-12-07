@@ -1,0 +1,184 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "cbd2be4bf247609e0768be5056301114",
+    "entities": [
+      {
+        "tableName": "asistencias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `operarioId` TEXT NOT NULL, `faena` TEXT NOT NULL, `tipoMarca` TEXT NOT NULL, `fechaHora` TEXT NOT NULL, `latitud` REAL NOT NULL, `longitud` REAL NOT NULL, `sincronizado` INTEGER NOT NULL, `fechaHoraUtc` TEXT NOT NULL DEFAULT '', `fuenteHora` TEXT NOT NULL DEFAULT 'TELEFONO', `desfaseRelojSeg` INTEGER NOT NULL DEFAULT 0, `tiempoArranqueMs` INTEGER NOT NULL DEFAULT 0, `arranque` INTEGER NOT NULL DEFAULT -1)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operarioId",
+            "columnName": "operarioId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "faena",
+            "columnName": "faena",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoMarca",
+            "columnName": "tipoMarca",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaHora",
+            "columnName": "fechaHora",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitud",
+            "columnName": "latitud",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitud",
+            "columnName": "longitud",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sincronizado",
+            "columnName": "sincronizado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaHoraUtc",
+            "columnName": "fechaHoraUtc",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "fuenteHora",
+            "columnName": "fuenteHora",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'TELEFONO'"
+          },
+          {
+            "fieldPath": "desfaseRelojSeg",
+            "columnName": "desfaseRelojSeg",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "tiempoArranqueMs",
+            "columnName": "tiempoArranqueMs",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "arranque",
+            "columnName": "arranque",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "-1"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "solicitudes_horas_extra",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `operarioId` TEXT NOT NULL, `nombreOperario` TEXT NOT NULL, `faena` TEXT NOT NULL, `fecha` TEXT NOT NULL, `horas` REAL NOT NULL, `motivo` TEXT NOT NULL, `estado` TEXT NOT NULL, `comentarioSupervisor` TEXT, `revisadaPor` TEXT, `creadaEn` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operarioId",
+            "columnName": "operarioId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreOperario",
+            "columnName": "nombreOperario",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "faena",
+            "columnName": "faena",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fecha",
+            "columnName": "fecha",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "horas",
+            "columnName": "horas",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motivo",
+            "columnName": "motivo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "comentarioSupervisor",
+            "columnName": "comentarioSupervisor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "revisadaPor",
+            "columnName": "revisadaPor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "creadaEn",
+            "columnName": "creadaEn",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cbd2be4bf247609e0768be5056301114')"
+    ]
+  }
+}
