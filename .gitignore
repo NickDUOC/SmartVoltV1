@@ -13,3 +13,16 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# firma y artefactos locales
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+keystore.properties
+.env
+.env.*
+/app/release/
+*.apk
+*.aab
