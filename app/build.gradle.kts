@@ -25,6 +25,10 @@ val mapboxAccessToken: String = run {
         ?: ""
 }
 
+val smartVoltApiUrl = providers.gradleProperty("SMARTVOLT_API_URL")
+    .orElse("https://smartvolt-backend-production.up.railway.app/")
+    .get()
+
 android {
     namespace = "com.example.smartvolt"
     compileSdk {
@@ -36,6 +40,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        resValue("string", "smartvolt_api_url", smartVoltApiUrl)
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -45,14 +50,10 @@ android {
 
     buildTypes {
         debug {
-            resValue("string", "smartvolt_api_url",
-                providers.gradleProperty("SMARTVOLT_API_URL").orElse("http://10.0.2.2:8080/").get())
             // jacoco: mide que parte del codigo recorren los tests unitarios
             enableUnitTestCoverage = true
         }
         release {
-            resValue("string", "smartvolt_api_url",
-                providers.gradleProperty("SMARTVOLT_API_URL").orElse("https://smartvolt-backend-production.up.railway.app/").get())
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

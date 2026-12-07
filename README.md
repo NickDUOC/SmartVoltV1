@@ -42,10 +42,15 @@ java -jar target/smartvolt-backend-1.0.0.jar
 
 1. Abre [Swagger local](http://localhost:8080/swagger-ui/index.html).
 2. En Android Studio, abre la carpeta que contiene `settings.gradle.kts`,
-   sincroniza Gradle y ejecuta el módulo `app` en variante **Debug**.
-3. En el emulador Android, Debug usa `http://10.0.2.2:8080/` para llegar al
-   backend del computador. Las cuentas de demostración se comparten por
-   separado.
+   sincroniza Gradle y enciende el emulador. Debug y Release usan Railway
+   por defecto.
+3. Para la demo local, instala Debug con la URL del computador desde la
+   raíz del proyecto. En macOS ejecuta
+   `./gradlew :app:installDebug -PSMARTVOLT_API_URL=http://10.0.2.2:8080/`.
+   En PowerShell ejecuta
+   `.\gradlew.bat :app:installDebug "-PSMARTVOLT_API_URL=http://10.0.2.2:8080/"`.
+   Abre SmartVolt desde el emulador. Las cuentas de demostración se
+   comparten por separado.
 4. Marca una entrada o salida como operario, abre **Historial** y sincroniza.
    Ejecuta `GET /api/marcas` en Swagger para comprobar que el backend recibió
    la marca. También puedes cambiar un equipo desde **Perfil → Cambiar
